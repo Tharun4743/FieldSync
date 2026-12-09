@@ -64,22 +64,22 @@ Industrial field engineers inspect substations, telecom towers, factory machiner
 
 ```mermaid
 graph TD
-    subgraph Client ["React 19 + Vite 8 + VitePWA (`erodde`)"]
+    subgraph Client ["React 19 + Vite 8 + VitePWA (erodde)"]
         UI["Role Views & 12 Inspection Workspace Tabs"]
-        Dexie["Dexie v4 IndexedDB (`Schema v5` · 23 Stores)"]
-        Yjs["Yjs CRDT (`y-indexeddb`) & 6-Lang i18n / TTS"]
-        Media["Voice Note Recorder, QR Scanner & `6 MB` Chunker"]
+        Dexie["Dexie v4 IndexedDB (Schema v5 · 23 Stores)"]
+        Yjs["Yjs CRDT (y-indexeddb) & 6-Lang i18n / TTS"]
+        Media["Voice Note Recorder, QR Scanner & 6 MB Chunker"]
         SW["Workbox Service Worker Offline Shell"]
     end
 
-    subgraph API ["Vercel Serverless API (`api/*.ts`)"]
-        SyncPush["`POST /api/sync/push` & `GET /api/sync/pull` / `/status`"]
-        ConflictAPI["`GET /api/conflicts` & `POST /api/conflicts/resolve`"]
-        MediaSign["`POST /api/media/sign` & `POST /api/media/complete`"]
-        HealthAPI["`GET /api/health`"]
+    subgraph API ["Vercel Serverless API (api/*.ts)"]
+        SyncPush["POST /api/sync/push & GET /api/sync/pull / /status"]
+        ConflictAPI["GET /api/conflicts & POST /api/conflicts/resolve"]
+        MediaSign["POST /api/media/sign & POST /api/media/complete"]
+        HealthAPI["GET /api/health"]
     end
 
-    subgraph Cloud ["Cloud Persistence & CDN (`supabase/schema.sql`)"]
+    subgraph Cloud ["Cloud Persistence & CDN (supabase/schema.sql)"]
         Supabase[("Supabase PostgreSQL (17 Tables, RLS)")]
         Cloudinary["Cloudinary Signed Resumable Media Storage"]
     end
@@ -88,7 +88,7 @@ graph TD
     UI --> Yjs
     UI --> Media
     Dexie --> SW
-    Dexie -->|"Sync Queue + `/api/sync/push`"| SyncPush --> Supabase
+    Dexie -->|Sync Queue + /api/sync/push| SyncPush --> Supabase
     UI --> ConflictAPI --> Supabase
     Media --> MediaSign --> Cloudinary
 ```
